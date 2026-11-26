@@ -111,10 +111,27 @@ module.exports = function () {
         bbox.h = parseFloat(extraInfo.h);       
         ele.minWidth = parseFloat(extraInfo.minW);
         ele.minHeight = parseFloat(extraInfo.minH);
-        ele.minWidthBiasLeft = parseFloat(extraInfo.WLBias);
-        ele.minWidthBiasRight = parseFloat(extraInfo.WRBias);
-        ele.minHeightBiasBottom = parseFloat(extraInfo.HBBias);
-        ele.minHeightBiasTop = parseFloat(extraInfo.HTBias);
+
+        function readBiasPair(first, second) {
+          var a = parseFloat(first);
+          var b = parseFloat(second);
+          var total = a + b;
+
+          if (!Number.isFinite(total) || a < 0 || b < 0 || total === 0) {
+            return [a, b];
+          }
+
+          var firstPercent = 100 * (a / total);
+          return [firstPercent, 100 - firstPercent];
+        }
+
+        var horizontal = readBiasPair(extraInfo.WLBias, extraInfo.WRBias);
+        var vertical = readBiasPair(extraInfo.HTBias, extraInfo.HBBias);
+
+        ele.minWidthBiasLeft = horizontal[0];
+        ele.minWidthBiasRight = horizontal[1];
+        ele.minHeightBiasTop = vertical[0];
+        ele.minHeightBiasBottom = vertical[1];
         
         return bbox;
 

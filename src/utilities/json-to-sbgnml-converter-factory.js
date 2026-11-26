@@ -381,10 +381,10 @@ module.exports = function () {
       extraInfo.h = node.height();
       extraInfo.minW = Number(node.css("min-width").replace("px",""));
       extraInfo.minH = Number(node.css("min-height").replace("px",""));
-      extraInfo.WLBias = Number(node.css("min-width-bias-left").replace("px",""));
-      extraInfo.WRBias = Number(node.css("min-width-bias-right").replace("px",""));
-      extraInfo.HTBias = Number(node.css("min-height-bias-top").replace("px",""));
-      extraInfo.HBBias = Number(node.css("min-height-bias-bottom").replace("px",""));
+      extraInfo.WLBias = node.pstyle("min-width-bias-left").value;
+      extraInfo.WRBias = node.pstyle("min-width-bias-right").value;
+      extraInfo.HTBias = node.pstyle("min-height-bias-top").value;
+      extraInfo.HBBias = node.pstyle("min-height-bias-bottom").value;
       if (node.data().class === 'compartment') {
         extraInfo.boundaryNodes = jsonToSbgnml.getGlyphsBoundaryChildren(node);
       }
